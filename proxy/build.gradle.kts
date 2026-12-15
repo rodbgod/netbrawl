@@ -13,6 +13,7 @@ application {
 
 dependencies {
     testImplementation(kotlin("test-testng"))
+    testImplementation(libs.testng)
 }
 
 tasks.test {

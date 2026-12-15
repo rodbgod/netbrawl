@@ -14,6 +14,7 @@ application {
 dependencies {
     implementation(project(":protocol"))
     testImplementation(kotlin("test-testng"))
+    testImplementation(libs.testng)
     testImplementation(project(":server"))
     testImplementation(project(":proxy"))
 }

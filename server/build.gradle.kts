@@ -23,6 +23,7 @@ dependencies {
     implementation(libs.ktor.serialization.kotlinx.json)
     runtimeOnly(libs.slf4j.simple)
     testImplementation(kotlin("test-testng"))
+    testImplementation(libs.testng)
     testImplementation(libs.ktor.server.test.host) {
         // Pulls in JNA (Apache-2.0 or LGPL-2.1) and byte-buddy; the tests do not need coroutine debugging.
         exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-debug")
