@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netbrawl server</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #121212; color: #ddd; }
+    main { max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { color: #4fc3f7; font-weight: 600; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.5rem; }
+    dt { color: #999; }
+    dd { margin: 0; font-variant-numeric: tabular-nums; font-size: 1.25rem; }
+    #status { color: #ef9a9a; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Netbrawl server</h1>
+  <dl>
+    <dt>Connected clients</dt><dd id="connectedClients">-</dd>
+    <dt>Tick</dt><dd id="tick">-</dd>
+    <dt>Average tick time (us)</dt><dd id="averageTickMicros">-</dd>
+    <dt>Packets in / s</dt><dd id="packetsInPerSecond">-</dd>
+    <dt>Packets out / s</dt><dd id="packetsOutPerSecond">-</dd>
+  </dl>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script>
+  const POLL_INTERVAL_MS = 1000;
+  const status = document.getElementById("status");
+
+  async function poll() {
+    try {
+      const response = await fetch("/api/stats");
+      if (!response.ok) throw new Error(`stats request failed with ${response.status}`);
+      const stats = await response.json();
+      for (const [name, value] of Object.entries(stats)) {
+        const cell = document.getElementById(name);
+        if (cell) cell.textContent = value;
+      }
+      status.textContent = "";
+    } catch (error) {
+      status.textContent = `Server unreachable: ${error.message}`;
+    }
+  }
+
+  poll();
+  setInterval(poll, POLL_INTERVAL_MS);
+</script>
+</body>
+</html>
