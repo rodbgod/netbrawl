@@ -2,6 +2,7 @@ package netbrawl.bot
 
 import netbrawl.protocol.TICK_RATE_HZ
 import java.net.InetSocketAddress
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.locks.LockSupport
 
@@ -42,7 +43,7 @@ fun runAtTickRate(until: Long, tick: (Long) -> Unit) {
 
 private fun report(bots: List<Bot>): String {
     val rtts = bots.mapNotNull { it.rttMillis }
-    val averageRtt = if (rtts.isEmpty()) "-" else "%.1f ms".format(rtts.average())
+    val averageRtt = if (rtts.isEmpty()) "-" else "%.1f ms".format(Locale.ROOT, rtts.average())
     return "bots connected ${bots.count { it.connected }}/${bots.size}, " +
         "snapshots ${bots.sumOf { it.snapshotsReceived }}, average rtt $averageRtt"
 }
