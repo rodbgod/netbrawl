@@ -13,11 +13,11 @@ application {
 
 dependencies {
     implementation(project(":protocol"))
-    testImplementation(kotlin("test"))
+    testImplementation(kotlin("test-testng"))
     testImplementation(project(":server"))
     testImplementation(project(":proxy"))
 }
 
 tasks.test {
-    useJUnitPlatform()
+    useTestNG()
 }
