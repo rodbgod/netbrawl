@@ -14,6 +14,8 @@ application {
 dependencies {
     implementation(project(":protocol"))
     testImplementation(kotlin("test"))
+    testImplementation(project(":server"))
+    testImplementation(project(":proxy"))
 }
 
 tasks.test {
