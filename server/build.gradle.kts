@@ -26,6 +26,10 @@ dependencies {
     testImplementation(libs.ktor.server.test.host) {
         // Pulls in JNA (Apache-2.0 or LGPL-2.1) and byte-buddy; the tests do not need coroutine debugging.
         exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-debug")
+        // The tests run on TestNG; drop the JUnit 5 (EPL-2.0) support the test host ships with.
+        exclude(group = "org.junit")
+        exclude(group = "org.junit.jupiter")
+        exclude(group = "org.junit.platform")
     }
 }
 
